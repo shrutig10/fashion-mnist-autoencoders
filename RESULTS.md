@@ -51,3 +51,39 @@
   total 543.427490234375 nats/image.
 - KL coefficient is 1.
 - Model has not been trained yet.
+
+## Required sanity checks
+
+All checks passed before the main training runs.
+
+1. Data and shapes:
+   - Training and validation tensors have shapes (20000, 784)
+     and (5000, 784), and contain only 0 and 1.
+   - AE codes and VAE means, log variances, and sampled codes
+     have shape (B, 16).
+   - Both models produce logits of shape (B, 784).
+
+2. KL:
+   - Zero means and log variances give KL = 0.
+   - Required numerical example gives 0.8181471805599453.
+
+3. Sampling:
+   - Required example gives z = (0.5, 0.5).
+   - Zero noise gives z = mu.
+
+4. Reconstruction-only gradients:
+   - Mean-head weight gradient norm: 0.427945.
+   - Log-variance-head weight gradient norm: 0.281098.
+   - Both are finite and nonzero.
+
+5. AE overfit check on 32 training images:
+   - Baseline probabilities fitted on all 20,000 training images.
+   - Baseline loss on the 32 images: 388.473114 nats/image.
+   - Initial AE loss: 544.516785 nats/image.
+   - AE beat the baseline after 25 updates.
+   - Final AE loss: 388.214233 nats/image.
+   - This diagnostic model will not be used for the main runs.
+
+6. Numerical checks:
+   - Both models passed finite-output, loss, and gradient checks.
+   - No NaN or Inf was detected during the overfit check.
