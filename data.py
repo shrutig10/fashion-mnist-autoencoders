@@ -3,9 +3,8 @@ import numpy as np
 import torch
 import matplotlib.pyplot as plt
 
-def main():
-
-    # Download the FashionMNIST dataset and print basic info
+def load_data():
+    """Get the FashionMNIST dataset, randomly get training and validation images, and prepare them for training."""
     dataset = FashionMNIST(
         root="data",
         train=True,
@@ -14,33 +13,22 @@ def main():
 
     raw_images = dataset.data
 
-    print("Shape:", raw_images.shape)
-    print("Data type:", raw_images.dtype)
-    print("Minimum pixel:", raw_images.min().item())
-    print("Maximum pixel:", raw_images.max().item())
-
-
-    # Select 20,000 random images for training and 5,000 for validation
     rng = np.random.default_rng(42)
     indices = rng.permutation(60000)
 
-    train_indices = indices[:20000]
-    val_indices = indices[20000:25000]
+    train_raw = raw_images[indices[:20000]]
+    val_raw = raw_images[indices[20000:25000]]
 
-    train_raw = raw_images[train_indices]
-    val_raw = raw_images[val_indices]
-
-    print("Training shape:", train_raw.shape)
-    print("Validation shape:", val_raw.shape)
-    print("Overlapping indices:", np.intersect1d(train_indices, val_indices).size)
-
-    # Turn pixel into 0 or 1 (threshold at 128) and flatten the images starting at dim1 so number of images stays the same
     train_images = (train_raw >= 128).to(torch.float32).flatten(start_dim=1)
     val_images = (val_raw >= 128).to(torch.float32).flatten(start_dim=1)
 
+    return train_images, val_images
+
+def main():
+    train_images, val_images = load_data()
+
     print("Prepared training shape:", train_images.shape)
     print("Prepared validation shape:", val_images.shape)
-    print("Prepared data type:", train_images.dtype)
     print("Training pixel values:", torch.unique(train_images))
     print("Validation pixel values:", torch.unique(val_images))
 
