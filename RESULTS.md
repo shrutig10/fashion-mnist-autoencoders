@@ -29,3 +29,25 @@
 - Zero-logit loss check: 543.427490234375 nats/image,
   consistent with 784 × ln(2), within floating-point rounding.
 - Model has not been trained yet.
+
+## Variational autoencoder implementation checks
+
+- Shared encoder: 784 → 128 → 64, with ReLU after each layer.
+- Separate linear heads: 64 → 16 means and 64 → 16 log variances.
+- Sampling: z = mu + exp(logvar / 2) * epsilon.
+- Decoder: 16 → 64 → 128 → 784, with ReLU after hidden layers.
+- No activation on means, log variances, or output logits.
+- Encoder parameters: 110,816.
+- Decoder parameters: 110,544.
+- Total trainable parameters: 221,360.
+- Verified batch-of-four shapes:
+  logits (4, 784), means (4, 16), log variances (4, 16).
+- Required sampling example produced (0.5, 0.5).
+- Zero noise produced z = mu.
+- KL at zero means and zero log variances: 0.0.
+- Required numerical KL example: 0.8181471805599453.
+- Combined-loss check:
+  reconstruction 543.427490234375, KL 0.0,
+  total 543.427490234375 nats/image.
+- KL coefficient is 1.
+- Model has not been trained yet.
