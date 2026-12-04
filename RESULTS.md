@@ -14,3 +14,18 @@
 - Baseline validation NLL: 381.6631164550781 nats/image.
 - Baseline figure: baseline_probs.png.
 - Test set has not been evaluated.
+
+## Autoencoder implementation checks
+
+- Architecture: 784 → 128 → 64 → 16 → 64 → 128 → 784.
+- ReLU after hidden layers; no activation on code or output logits.
+- All linear layers include biases.
+- Encoder parameters: 109,776.
+- Decoder parameters: 110,544.
+- Total trainable parameters: 220,320.
+- Verified batch-of-four code shape: (4, 16).
+- Verified batch-of-four output shape: (4, 784).
+- Reconstruction loss sums over pixels, then averages over images.
+- Zero-logit loss check: 543.427490234375 nats/image,
+  consistent with 784 × ln(2), within floating-point rounding.
+- Model has not been trained yet.
