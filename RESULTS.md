@@ -113,3 +113,16 @@ Verified:
 - Validation noise has shape (5000, 5, 16), generated with seed 31415.
 - Repeated VAE validation gives matching results.
 - Changing validation batch size preserves results within tolerance.
+
+## Image experiments
+
+- AE and VAE probability reconstructions appeared dimmer than
+  the binary originals.
+- In the M=2 latent grid, images appeared brighter moving right
+  and darker moving down.
+- Generated probability images and their binary samples had
+  corresponding structures.
+- Probability displays contained grayscale values; sampled binary
+  images contained only black and white pixels.
+- Prior generations included a mixture of recognizable clothing-like
+  shapes and unclear shapes. All 64 samples were retained.
