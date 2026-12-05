@@ -67,6 +67,19 @@ def main():
     plt.savefig("baseline_probs.png", dpi=150)
     plt.show()
 
+def load_test_data():
+    dataset = FashionMNIST(
+        root="data",
+        train=False,
+        download=True,
+    )
+
+    return (
+        (dataset.data >= 128)
+        .to(torch.float32)
+        .flatten(start_dim=1)
+    )
+
 
 if __name__ == "__main__":
     main()
