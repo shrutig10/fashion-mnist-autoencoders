@@ -4,6 +4,7 @@ from data import load_data
 from models import Autoencoder, VariationalAutoencoder
 
 from losses import kl_loss, reconstruction_loss, vae_loss
+from training import make_shuffle_generator, training_batches
 
 
 def check_data_and_shapes():
@@ -225,9 +226,45 @@ def check_ae_overfit():
 
     assert passed, "AE did not beat the baseline within 1000 updates"
 
+def check_shuffle_order():
+    image_ids = torch.arange(20000).reshape(-1, 1)
+
+    ae_generator = make_shuffle_generator(0)
+    vae_generator = make_shuffle_generator(0)
+
+    previous_order = None
+
+    for epoch in range(2):
+        ae_order = torch.cat(
+            list(training_batches(image_ids, ae_generator))
+        ).flatten()
+
+        torch.randn(1000)  # Simulate extra VAE noise draws.
+
+        vae_order = torch.cat(
+            list(training_batches(image_ids, vae_generator))
+        ).flatten()
+
+        assert torch.equal(ae_order, vae_order), (
+            "AE and VAE image orders differ"
+        )
+        assert torch.equal(ae_order.sort().values, torch.arange(20000)), (
+            "An epoch must contain every image exactly once"
+        )
+
+        if previous_order is not None:
+            assert not torch.equal(ae_order, previous_order), (
+                "Image order repeated across epochs"
+            )
+
+        previous_order = ae_order.clone()
+
+    print("PASS: matching, noise-independent shuffles across epochs")
+
 if __name__ == "__main__":
     check_data_and_shapes()
     check_kl_and_sampling()
     check_reconstruction_gradients()
     check_finite_values()
     check_ae_overfit()
+    check_shuffle_order()

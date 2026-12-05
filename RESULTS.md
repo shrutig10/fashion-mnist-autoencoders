@@ -87,3 +87,29 @@ All checks passed before the main training runs.
 6. Numerical checks:
    - Both models passed finite-output, loss, and gradient checks.
    - No NaN or Inf was detected during the overfit check.
+
+## Training and validation diagnostics
+
+These diagnostics used fresh models trained for one epoch on only
+288 training images, with batches of 128, 128, and 32.
+They are not main experiment results.
+
+- AE training loss during updates: 543.723029 nats/image.
+- AE training-subset loss after updates: 539.930630 nats/image.
+- AE validation reconstruction: 540.122543 nats/image.
+- VAE training reconstruction: 544.534810 nats/image.
+- VAE training KL: 0.102158 nats/image.
+- VAE training total: 544.636983 nats/image.
+- VAE validation reconstruction: 538.062573 nats/image.
+- VAE validation KL: 0.095933 nats/image.
+- VAE validation total: 538.158512 nats/image.
+
+Verified:
+- Every training image appears exactly once per epoch.
+- The smaller final batch is retained.
+- AE/VAE shuffle orders match for matching seeds.
+- Extra sampling noise does not affect shuffle order.
+- Shuffle order changes across epochs.
+- Validation noise has shape (5000, 5, 16), generated with seed 31415.
+- Repeated VAE validation gives matching results.
+- Changing validation batch size preserves results within tolerance.
