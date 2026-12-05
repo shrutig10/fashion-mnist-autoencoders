@@ -1,0 +1,13 @@
+{
+  "run": "vae_m16_seed0",
+  "best_epoch": 5,
+  "best_validation": {
+    "reconstruction": 155.54217978515624,
+    "kl": 15.958221420288085,
+    "total": 171.5004022583008
+  },
+  "parameter_count": 221360,
+  "run_seconds": 1.4836926660500467,
+  "timing_scope": "Five epochs including training, validation, checkpoint saving, and epoch logging; excludes setup.",
+  "checkpoint": "checkpoints/vae_m16_seed0.pt"
+}

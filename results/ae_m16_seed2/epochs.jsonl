@@ -1,0 +1,5 @@
+{"epoch": 1, "train": {"reconstruction": 286.91855893554686}, "validation": {"reconstruction": 202.06616494140624}, "selected_as_best": true, "seconds": 0.22160287480801344}
+{"epoch": 2, "train": {"reconstruction": 183.5633244140625}, "validation": {"reconstruction": 170.4149358154297}, "selected_as_best": true, "seconds": 0.20641541620716453}
+{"epoch": 3, "train": {"reconstruction": 159.006175390625}, "validation": {"reconstruction": 153.4060283935547}, "selected_as_best": true, "seconds": 0.20638562459498644}
+{"epoch": 4, "train": {"reconstruction": 148.23979653320313}, "validation": {"reconstruction": 146.96955866699219}, "selected_as_best": true, "seconds": 0.2066895836032927}
+{"epoch": 5, "train": {"reconstruction": 142.18008706054687}, "validation": {"reconstruction": 140.6543987426758}, "selected_as_best": true, "seconds": 0.21127112489193678}
